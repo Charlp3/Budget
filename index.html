@@ -263,7 +263,8 @@ function loadOps(){ try{ var r=JSON.parse(localStorage.getItem(STORAGE.data)||"n
 
 var motifs=loadMotifs();      // [motif,famille]
 var ops=loadOps();            // {type,date,motif,famille,montant,note}
-var locked=false;
+var LS_LOCK="budget_lock_state";
+var locked = localStorage.getItem(LS_LOCK)==="1"; // 1 = verrouillé, 0 = déverrouillé
 var lineEdit=false;
 
 /* ===== Helpers ===== */
@@ -625,6 +626,7 @@ function applyLock(){
   [typeInput,motifInput,montantInput,dateInput,noteInput,btnAdd,btnExport,btnImport,inputFile].forEach(function(el){ if(el) el.disabled=dis; });
   Array.prototype.forEach.call((tbody?tbody.querySelectorAll('button'):[]), function(b){ b.disabled=dis; });
   document.getElementById('btnLock').textContent = dis ? "🔒 Verrouillé" : "🔓 Édition";
+localStorage.setItem(LS_LOCK, locked ? "1" : "0");
 }
 document.getElementById('btnLock').onclick=function(){ locked=!locked; applyLock(); };
 
